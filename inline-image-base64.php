@@ -5,7 +5,7 @@ Description: It gives you the possibility to inline specific images directly int
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
 Domain Path: /languages/
-Version: 0.0.1
+Version: 0.0.2
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -36,6 +36,9 @@ class Inline_Image_Base64 {
         $this->id = $attachment->ID;
         if( isset( $atts['srcset'] ) ){
           unset( $atts['srcset'] );
+        }
+        if( isset( $atts['loading'] ) ){
+          unset( $atts['loading'] );
         }
         $new_src = $this->imgID2base64();
         if( $new_src ){

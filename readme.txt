@@ -3,7 +3,7 @@ Contributors: giuse
 Tags: speed optimisation,layout shift
 Requires at least: 4.6
 Tested up to: 5.7
-Stable tag: 0.0.1
+Stable tag: 0.0.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -22,7 +22,11 @@ After successful activation, you will see a checkbox when you open an attachment
 
 This is useful to drastically improve e.g. the Layout Shift given by the logo during the page loading.
 
-Don't use it for large images, in another case you will have too big HTML. Use it for the little images that appear on the viewport during the page loading. A typical example as said is the logo.
+Don't use it for large images, in another case the HTML will be too big. Use it for the little images that appear on the viewport during the page loading. A typical example as said is the logo.
+
+The inlined image will always have the size of the original full image, so upload an image that already has the right dimensions.
+
+To have a minimum Content Layout Shift, remember to assign the width and hight to the image with custom CSS.
 
 
 == Installation ==
@@ -36,6 +40,9 @@ Don't use it for large images, in another case you will have too big HTML. Use i
 
 
 == Changelog ==
+
+= 0.0.2 =
+* Added: disabled native lazy loading for inlined images
 
 = 0.0.1 =
 * First release
