@@ -1,11 +1,11 @@
 <?php
 /*
 Plugin Name: Inline Image Base64
-Description: It gives you the possibility to inline specific images directly into the HTML as base64.
+Description: It gives you the possibility to inline specific images directly into the HTML as base64. Settings on every single attachment in the media library.
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
 Domain Path: /languages/
-Version: 0.0.2
+Version: 0.0.3
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -32,7 +32,11 @@ class Inline_Image_Base64 {
   public function img_atts( $atts, $attachment ) {
     if( isset( $attachment->ID ) ){
       $base64 = (bool) get_post_meta( $attachment->ID,'_eos_iib64',true );
+      $not_lazy = (bool) get_post_meta( $attachment->ID,'_eos_iib64_lazy',true );
       if( $base64 ){
+        $classes = isset( $atts['class'] ) ? explode( ' ',$atts['class'] ) : array();
+        $classes[] = 'iib64-'.sanitize_key( $attachment->ID );
+        $atts['class'] = implode( ' ',$classes );
         $this->id = $attachment->ID;
         if( isset( $atts['srcset'] ) ){
           unset( $atts['srcset'] );
@@ -45,6 +49,9 @@ class Inline_Image_Base64 {
           $atts['src'] = $new_src;
           $this->inlined = true;
         }
+      }
+      if( $not_lazy && isset( $atts['loading'] ) ){
+        unset( $atts['loading'] );
       }
     }
     return $atts;
