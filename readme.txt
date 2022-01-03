@@ -1,9 +1,8 @@
 === Inline Image Base64 - inline specific images into the HTML ===
 Contributors: giuse
-Donate link: buymeacoffee.com/josem
 Tags: speed optimisation,layout shift
 Requires at least: 4.6
-Tested up to: 7.2
+Tested up to: 5.9
 Stable tag: 0.0.4
 Requires PHP: 5.6
 License: GPLv2 or later
@@ -11,11 +10,6 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Improve the rendering performance inlining the little images directly into the HTML as base64 (e.g. the logo).
 
-
-== Backend Speed Optimization ==
-
-Is your dashboard slow? We optimize admin performance by improving queries and reducing plugin load.  
-Read <a href="https://josemortellaro.com/backend-speed-optimization/">Backend Speed Optimization Service</a> for more information.
 
 
 
