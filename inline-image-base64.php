@@ -5,7 +5,7 @@ Description: It gives you the possibility to inline specific images directly int
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
 Domain Path: /languages/
-Version: 0.0.3
+Version: 0.0.4
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly
 define( 'EOS_IIB64_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
 
 //Replaces the src of the attachment with a base64 encoded source.
-class Inline_Image_Base64 {
+class Eos_Inline_Image_Base64 {
   public $id;
   public function __construct(){
     add_filter( 'wp_get_attachment_image_attributes',array( $this,'img_atts' ),10,2 );
@@ -31,13 +31,13 @@ class Inline_Image_Base64 {
   //Filter attachment attributes
   public function img_atts( $atts, $attachment ) {
     if( isset( $attachment->ID ) ){
+      $this->id = $attachment->ID;
       $base64 = (bool) get_post_meta( $attachment->ID,'_eos_iib64',true );
       $not_lazy = (bool) get_post_meta( $attachment->ID,'_eos_iib64_lazy',true );
       if( $base64 ){
         $classes = isset( $atts['class'] ) ? explode( ' ',$atts['class'] ) : array();
         $classes[] = 'iib64-'.sanitize_key( $attachment->ID );
         $atts['class'] = implode( ' ',$classes );
-        $this->id = $attachment->ID;
         if( isset( $atts['srcset'] ) ){
           unset( $atts['srcset'] );
         }
@@ -75,5 +75,5 @@ if( is_admin() ){
 }
 else{
   //Plugin initialization on the frontend
-  $base64 = new Inline_Image_Base64();
+  $base64 = new Eos_Inline_Image_Base64();
 }
